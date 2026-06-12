@@ -1,0 +1,120 @@
+@theme {
+  --color-forest-950: #0A1F12;
+  --color-forest-900: #0F2A1A;
+  --color-forest-800: #1A3A2A;
+  --color-forest-700: #2D5A3F;
+  --color-forest-500: #4A7C5C;
+  --color-forest-400: #5E9670;
+  --color-forest-300: #7BAF8E;
+  --color-forest-100: #C2D9CB;
+  --color-cream: #F5F0E8;
+  --color-stone: #E8E0D4;
+  --color-charcoal: #2C2C2C;
+  --color-mist: #B8C4BC;
+  --color-copper: #C4956A;
+  --color-gold: #D4A96A;
+  --color-white: #FAFAF8;
+  --color-black: #0D0D0D;
+
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-forest-950);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  background-color: var(--color-forest-500);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-forest-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest-700);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest-500);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-forest-700) var(--color-forest-950);
+}
+
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 1rem 2rem;
+  background: var(--color-forest-500);
+  color: var(--color-cream);
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+.pathways-wave-overlay {
+  background-image:
+    linear-gradient(115deg, rgba(21, 54, 36, 0.82) 8%, rgba(40, 88, 60, 0.42) 28%, rgba(94, 138, 108, 0.28) 44%, rgba(29, 62, 43, 0.74) 72%, rgba(11, 31, 20, 0.88) 100%),
+    radial-gradient(circle at 24% 16%, rgba(180, 215, 185, 0.18), transparent 24%),
+    radial-gradient(circle at 82% 22%, rgba(134, 184, 145, 0.18), transparent 28%);
+  background-size: 220% 220%, 120% 120%, 110% 110%;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  filter: blur(18px);
+  animation: pathwaysWaveDrift 18s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
